@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DoorStep</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <div>
+        <a href="/">DoorStep</a>
+    </div>
+    <div>
+      
+   </div>
+    <div class="navbar">
+    <div>
+        <a href="/">DoorStep</a>
+    </div>
+
+    <div>
+        <% if(user){ %>
+            <a href="/add">Add Product</a>
+            <a href="/logout">Logout</a>
+        <% } else { %>
+            <a href="/register">Register</a>
+            <a href="/login">Login</a>
+        <% } %>
+    </div>
+</div>
+
+<div class="categories">
+    <a href="/">All</a>
+    <a href="/category/Electronics">Electronics</a>
+    <a href="/category/Fashion">Fashion</a>
+    <a href="/category/Shoes">Shoes</a>
+    <a href="/category/Mobiles">Mobiles</a>
+</div>
+
+<div class="container">
+<% products.forEach(p => { %>
+    <div class="card">
+        <img src="<%= p.image %>">
+        <h3><%= p.name %></h3>
+        <p class="price">₹ <%= p.price %></p>
+        <p><%= p.category %></p>
+    </div>
+<% }) %>
+</div>
+
+</body>
+</html>
